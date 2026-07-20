@@ -56,6 +56,7 @@
               '';
 
       programs.zsh.enable = true;
+      programs.zsh.enableGlobalCompInit = false;
 
       # Necessary for using flakes on this system.
       nix.settings.experimental-features = "nix-command flakes";

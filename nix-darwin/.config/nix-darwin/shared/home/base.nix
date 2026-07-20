@@ -33,11 +33,21 @@
   programs.zsh = {
     enable = true;
 
+    completionInit = ''
+      autoload -U compinit
+      if [[ -n ''${ZDOTDIR:-$HOME}/.zcompdump(#qN.mh+24) ]]; then
+        compinit
+      else
+        compinit -C
+      fi
+    '';
+
     shellAliases = {
       ll = "ls -lah";
       vim = "nvim";
       v = "nvim";
       tmux-sessionizer = "~/.local/bin/tmux-sessionizer";
+      smart-sessionizer = "~/.local/bin/smart-sessionizer";
       lg = "lazygit";
     };
 
@@ -53,7 +63,13 @@
         fi
       fi
 
-      bindkey -s '^f' "tmux-sessionizer\n"
+      bindkey -s '^f' "smart-sessionizer\n"
+
+      function __load_carapace() {
+        source <(carapace _carapace zsh)
+        precmd_functions=(''${precmd_functions:#__load_carapace})
+      }
+      precmd_functions+=(__load_carapace)
     '';
   };
 
@@ -63,7 +79,7 @@
 
   programs.carapace = {
     enable = true;
-    enableZshIntegration = true;
+    enableZshIntegration = false;
   };
 
   home.file.".claude/skills/interview-me/SKILL.md".source =
