@@ -120,6 +120,12 @@
     ../files/claude/skills/teach/MISSION-FORMAT.md;
   home.file.".claude/skills/teach/RESOURCES-FORMAT.md".source =
     ../files/claude/skills/teach/RESOURCES-FORMAT.md;
+  home.file.".claude/skills/new-pr/SKILL.md".source =
+    ../files/claude/skills/new-pr/SKILL.md;
+  home.file.".claude/skills/resolve-comments/SKILL.md".source =
+    ../files/claude/skills/resolve-comments/SKILL.md;
+  home.file.".claude/skills/review-branch/SKILL.md".source =
+    ../files/claude/skills/review-branch/SKILL.md;
   xdg.configFile."television/config.toml".source = ../files/television/config.toml;
   xdg.configFile."television/cable/formulas.toml".source = ../files/television/cable/formulas.toml;
   xdg.configFile."television/cable/casks.toml".source = ../files/television/cable/casks.toml;

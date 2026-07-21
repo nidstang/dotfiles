@@ -70,6 +70,7 @@
             "opencode"
             "herdr"
             "make"
+            "hunk"
           ];
           taps = [
             "nikitabobko/homebrew-tap"
