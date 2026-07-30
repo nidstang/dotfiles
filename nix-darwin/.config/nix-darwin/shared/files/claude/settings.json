@@ -47,10 +47,20 @@
   "skipAutoPermissionPrompt": true,
   "enabledPlugins": {
     "typescript-lsp@claude-plugins-official": true,
-    "babysitter@a5c.ai": true
+    "babysitter@a5c.ai": true,
+    "plannotator@plannotator": true
   },
 
   "env": {
     "ENABLE_LSP_TOOL": "1"
+  },
+
+  "extraKnownMarketplaces": {
+    "pannotator": {
+      "source": {
+        "source": "github",
+        "repo": "backnotprop/plannotator"
+      }
+    }
   }
 }
