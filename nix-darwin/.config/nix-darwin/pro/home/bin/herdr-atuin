@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+
+# A Herdr popup is a separate PTY, so capture Atuin's selection and send it
+# back to the pane from which the popup was opened.
+origin_pane=${HERDR_ACTIVE_PANE_ID:-${HERDR_PANE_ID:-}}
+
+if [[ -z $origin_pane ]]; then
+    printf 'herdr-atuin: origin pane is unknown\n' >&2
+    exit 1
+fi
+
+atuin_session=${ATUIN_SESSION:-$(atuin uuid)}
+selection=$(
+    ATUIN_SESSION="$atuin_session" ATUIN_SHELL=zsh \
+        atuin search --interactive 3>&1 1>&2 2>&3 3>&-
+)
+status=$?
+
+if ((status != 0)) || [[ -z $selection ]]; then
+    exit "$status"
+fi
+
+# Atuin uses this prefix when the chosen key binding also requests execution.
+execute=false
+if [[ $selection == __atuin_accept__:* ]]; then
+    selection=${selection#__atuin_accept__:}
+    execute=true
+fi
+
+herdr pane send-text "$origin_pane" "$selection" >/dev/null
+
+if [[ $execute == true ]]; then
+    herdr pane send-keys "$origin_pane" enter >/dev/null
+fi
