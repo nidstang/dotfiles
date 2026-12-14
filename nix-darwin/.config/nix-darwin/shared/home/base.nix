@@ -20,6 +20,7 @@
     tmux
     lazygit
     carapace
+    nerd-fonts.jetbrains-mono
     starship
   ];
 
@@ -150,6 +151,56 @@
     source = ../files/rex/init.lua;
     force = true;
   };
+  xdg.configFile."rex/themes/Vesper (Ghostty)" = {
+    source = ../files/rex/themes/Vesper-Ghostty;
+    force = true;
+  };
+
+  home.activation.rexAppearance = ''
+    if [[ "$(${pkgs.coreutils}/bin/uname -s)" == "Darwin" ]]; then
+      defaults write com.superlogical.rex Workspace.appearance -string dark
+      defaults write com.superlogical.rex Workspace.interfaceStyle -string useTheme
+      defaults write com.superlogical.rex Workspace.sidebarPosition -string left
+      defaults write com.superlogical.rex Workspace.tabStyle -string vertical
+      defaults write com.superlogical.rex Workspace.tabBarEdge -string top
+      defaults write com.superlogical.rex Workspace.tabIconTintMode -string off
+      defaults write com.superlogical.rex Workspace.terminalFontName -string "JetBrainsMono Nerd Font Mono"
+      defaults write com.superlogical.rex Workspace.terminalFontPointSize -float 18
+      defaults write com.superlogical.rex Workspace.terminalSelectionForeground -string theme
+      defaults write com.superlogical.rex Workspace.terminalSelectionBackground -string theme
+      defaults write com.superlogical.rex Workspace.terminalStartupCommand -string /bin/zsh
+      defaults write com.superlogical.rex Workspace.darkUsesExtendedThemePalette -bool false
+
+      rex_app="/Applications/Rex.app/Contents/MacOS/Rex"
+      if [[ -x "$rex_app" ]]; then
+        ${pkgs.procps}/bin/pkill -x Rex >/dev/null 2>&1 || true
+        /usr/bin/open -a Rex >/dev/null 2>&1 || true
+        for _ in {1..20}; do
+          ${pkgs.curl}/bin/curl --version >/dev/null
+          if ${pkgs.coreutils}/bin/test -S "$HOME/Library/Application Support/rex/server.sock"; then
+            break
+          fi
+          ${pkgs.coreutils}/bin/sleep 0.25
+        done
+        ${pkgs.writeShellScriptBin "rex-configure-appearance" ''
+          rex_cli="/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex"
+          client="$($rex_cli client ls --json | ${pkgs.jq}/bin/jq -r '.clients[] | select(.info.kind == "app") | .client_id' | head -n 1)"
+          if [[ -n "$client" ]]; then
+            "$rex_cli" -C "$client" do client.theme.import path="$HOME/.config/rex/themes/Vesper (Ghostty)" >/dev/null 2>&1 || true
+            "$rex_cli" -C "$client" do client.setting.interface.appearance.scheme value=dark >/dev/null 2>&1 || true
+            "$rex_cli" -C "$client" do client.setting.interface.appearance.tint value=true >/dev/null 2>&1 || true
+            "$rex_cli" -C "$client" do client.setting.interface.toolbar.layout value=left >/dev/null 2>&1 || true
+            "$rex_cli" -C "$client" do client.setting.interface.tabs.color value=never >/dev/null 2>&1 || true
+            "$rex_cli" -C "$client" do client.setting.terminal.typography.font value="JetBrainsMono Nerd Font Mono" >/dev/null 2>&1 || true
+            "$rex_cli" -C "$client" do client.setting.terminal.typography.size value=18 >/dev/null 2>&1 || true
+            "$rex_cli" -C "$client" do client.setting.terminal.selection.foreground value=theme >/dev/null 2>&1 || true
+            "$rex_cli" -C "$client" do client.setting.terminal.selection.background value=theme >/dev/null 2>&1 || true
+            "$rex_cli" -C "$client" do client.setting.terminal.shell.command value=/bin/zsh >/dev/null 2>&1 || true
+          fi
+        ''}/bin/rex-configure-appearance
+      fi
+    fi
+  '';
   xdg.configFile."television/config.toml".source = ../files/television/config.toml;
   xdg.configFile."television/cable/formulas.toml".source = ../files/television/cable/formulas.toml;
   xdg.configFile."television/cable/casks.toml".source = ../files/television/cable/casks.toml;
