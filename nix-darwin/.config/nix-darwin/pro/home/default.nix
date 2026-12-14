@@ -21,6 +21,7 @@ in
     fd
     television
     dar-agent
+    zsh-defer
   ];
 
   programs.zsh.shellAliases = {
@@ -30,8 +31,14 @@ in
     # oc = "NODE_EXTRA_CA_CERTS="/ruta/a/tu/empresa-ca.pem";
   };
 
-  programs.zsh.initExtra = ''
+  programs.zsh.initContent = ''
+    # Use Homebrew's GNU make instead of macOS's default
+    if [ -d /opt/homebrew/opt/make/libexec/gnubin ]; then
+      path=(/opt/homebrew/opt/make/libexec/gnubin $path)
+    fi
     eval "$(fnm env --use-on-cd)"
+    source ${pkgs.zsh-defer}/share/zsh-defer/zsh-defer.plugin.zsh
+    zsh-defer eval "$(atuin init zsh)"
   '';
 
   home.file.".tmux.conf".source = ../../air/home/config/tmux/.tmux.conf;
@@ -40,9 +47,17 @@ in
     source = ./bin/herdr-sessionizer;
     executable = true;
   };
+  home.file.".local/bin/herdr-atuin" = {
+    source = ./bin/herdr-atuin;
+    executable = true;
+  };
   xdg.configFile."nvim".source = ../../air/home/config/nvim;
   xdg.configFile."ghostty".source = ../../air/home/config/ghostty;
   xdg.configFile."opencode/opencode.json".source = ./config/opencode/opencode.json;
+  xdg.configFile."atuin/config.toml" = {
+    source = ./config/atuin/config.toml;
+    force = true;
+  };
   xdg.configFile."herdr/config.toml" = {
     source = ./config/herdr/config.toml;
     force = true;

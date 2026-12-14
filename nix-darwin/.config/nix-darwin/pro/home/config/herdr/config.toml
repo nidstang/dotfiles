@@ -49,6 +49,23 @@ command = "~/.local/bin/herdr-sessionizer"
 width = "80%"
 height = "80%"
 
+# Abre Atuin en un popup y devuelve la selección al pane que lo abrió.
+[[keys.command]]
+key = "prefix+i"
+type = "popup"
+command = "~/.local/bin/herdr-atuin"
+description = "search history with atuin"
+width = "80%"
+height = "80%"
+
+[[keys.command]]
+key = "prefix+o"
+type = "popup"
+command = "exec \"${SHELL:-sh}\""
+description = "open scratch terminal"
+width = "80%"
+height = "80%"
+
 [ui]
 mouse_capture = true
 agent_panel_sort = "spaces"

@@ -82,7 +82,10 @@
             "ghostty"
             "orbstack"
             "obsidian"
-            "claude-code"
+            {
+              name = "claude-code";
+              greedy = true;
+            }
           ];
           onActivation = {
             cleanup = "zap";

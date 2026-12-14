@@ -48,15 +48,51 @@ require("lazy").setup({
     {
         "nvim-treesitter/nvim-treesitter",
         build = ":TSUpdate",
-        config = function ()
-          local configs = require("nvim-treesitter.configs")
-
-          configs.setup({
-              ensure_installed = { "c", "lua", "vim", "vimdoc", "query", "elixir", "heex", "javascript", "html" },
-              sync_install = false,
-              highlight = { enable = true },
-              indent = { enable = true },
-            })
+        config = function()
+          require("nvim-treesitter.configs").setup({
+            ensure_installed = {
+              "c",
+              "css",
+              "elixir",
+              "heex",
+              "html",
+              "javascript",
+              "lua",
+              "query",
+              "typescript",
+              "vim",
+              "vimdoc",
+              "yaml",
+            },
+            sync_install = false,
+            auto_install = true,
+            highlight = {
+              enable = true,
+              additional_vim_regex_highlighting = false,
+            },
+            indent = { enable = true },
+            textobjects = {
+              select = {
+                enable = true,
+                lookahead = true,
+                keymaps = {
+                  ["aa"] = "@parameter.outer",
+                  ["ia"] = "@parameter.inner",
+                  ["af"] = "@function.outer",
+                  ["if"] = "@function.inner",
+                  ["ac"] = "@class.outer",
+                  ["ic"] = "@class.inner",
+                },
+              },
+              move = {
+                enable = true,
+                goto_next_start = { ["]f"] = "@function.outer", ["]c"] = "@class.outer" },
+                goto_next_end = { ["]F"] = "@function.outer", ["]C"] = "@class.outer" },
+                goto_previous_start = { ["[f"] = "@function.outer", ["[c"] = "@class.outer" },
+                goto_previous_end = { ["[F"] = "@function.outer", ["[C"] = "@class.outer" },
+              },
+            },
+          })
         end
     },
 
@@ -177,7 +213,7 @@ require("lazy").setup({
   -- colorscheme that will be used when installing plugins.
   install = { colorscheme = { "habamax" } },
   -- automatically check for plugin updates
-  checker = { enabled = true, notify = false },
+  checker = { enabled = false },
 }, {
     lockfile = vim.fn.stdpath("data") .. "/lazy-lock.json",
 })

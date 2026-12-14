@@ -52,6 +52,8 @@
     };
 
     initContent = ''
+      zmodload zsh/zprof
+
       source ~/.zsh_profile
 
       if [[ -z "$SSH_AUTH_SOCK" ]]; then
@@ -64,6 +66,15 @@
       fi
 
       bindkey -s '^f' "smart-sessionizer\n"
+
+      function cl() {
+        if (( $# == 0 )); then
+          echo "Uso: cl <prompt>" >&2
+          return 1
+        fi
+
+        nohup claude -p "$*" --permission-mode acceptEdits &
+      }
 
       function __load_carapace() {
         source <(carapace _carapace zsh)
@@ -110,6 +121,8 @@
     ../files/claude/skills/end-day/references/vault-conventions.md;
   home.file.".claude/settings.json".source =
     ../files/claude/settings.json;
+  home.file.".claude/CLAUDE.md".source =
+    ../files/claude/CLAUDE.md;
   home.file.".claude/skills/teach/SKILL.md".source =
     ../files/claude/skills/teach/SKILL.md;
   home.file.".claude/skills/teach/GLOSSARY-FORMAT.md".source =
@@ -126,6 +139,10 @@
     ../files/claude/skills/resolve-comments/SKILL.md;
   home.file.".claude/skills/review-branch/SKILL.md".source =
     ../files/claude/skills/review-branch/SKILL.md;
+  home.file.".claude/skills/tuicr/SKILL.md".source =
+    ../files/claude/skills/tuicr/SKILL.md;
+  home.file.".claude/skills/tuicr/tuicr-wrapper-herdr.sh".source =
+    ../files/claude/skills/tuicr/tuicr-wrapper-herdr.sh;
   xdg.configFile."television/config.toml".source = ../files/television/config.toml;
   xdg.configFile."television/cable/formulas.toml".source = ../files/television/cable/formulas.toml;
   xdg.configFile."television/cable/casks.toml".source = ../files/television/cable/casks.toml;

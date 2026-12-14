@@ -4,6 +4,7 @@ alias python=python3
 alias tmux-sessionizer=~/.local/bin/tmux-sessionizer
 alias lg=lazygit
 alias oc='NODE_EXTRA_CA_CERTS="$HOME/workspace/idealista-cert.pem" opencode'
+alias wm=workmux
 
 # bindkey -s ^f "tmux-sessionizer\n"
 

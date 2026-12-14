@@ -8,4 +8,11 @@ bin/.local/bin/kiro-cli-chat
 bin/.local/bin/kiro-cli-term
 bin/.local/bin/
 bin/.local
-
+.a5c/
+.claude/
+.DS_Store
+.workmux.yaml
+docker/
+nix-darwin/.config/nix-darwin/.a5c
+nix-darwin/.config/nix-darwin/air/home/config/nvim/after/plugin/.a5c
+nix-darwin/.config/nix-darwin/pro/.a5c

@@ -26,10 +26,12 @@ vim.keymap.set("n", "<leader><leader>", ":w<CR>")
 vim.keymap.set("x", "<leader>y", "\"+y")
 vim.keymap.set("n", "<leader>P", "\"+p")
 
-vim.keymap.set("n", "<C-f>", "<cmd>silent !tmux neww ~/.local/bin/tmux-sessionizer<CR>")
+vim.keymap.set("n", "<C-f>", "<cmd>silent !~/.local/bin/smart-sessionizer<CR>")
 
 -- lsp format
-vim.keymap.set("n", "<leader>f", vim.lsp.buf.format);
+vim.keymap.set("n", "<leader>f", function () 
+  vim.lsp.buf.format()
+end);
 
 -- esc with jj stroke
 vim.keymap.set("i", "jj", "<Esc>");
@@ -45,9 +47,13 @@ vim.keymap.set("n", "<C-i>", "<C-a>");
 
 
 -- diagnostics
-vim.keymap.set("n", "<leader>d", vim.diagnostic.open_float);
+vim.keymap.set("n", "<leader>d", function () 
+  vim.diagnostic.open_float()
+end);
 
-vim.keymap.set("n", "gd", vim.lsp.buf.definition)
+vim.keymap.set("n", "gd", function () 
+  vim.lsp.buf.definition()
+end)
 
 -- brackets motions
 -- move between buffers

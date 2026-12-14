@@ -5,6 +5,7 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.11";
     nix-darwin.url = "github:LnL7/nix-darwin/nix-darwin-25.11";
     home-manager.url = "github:nix-community/home-manager/release-25.11";
+    tuicr.url = "github:agavra/tuicr";
 
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
@@ -15,9 +16,14 @@
         url = "github:nikitabobko/homebrew-tap";
         flake = false;
     };
+
+    workmux-tap = {
+        url = "github:raine/workmux";
+        flake = false;
+    };
   };
 
-  outputs = inputs@{ self, nix-darwin, nixpkgs, home-manager, nix-homebrew, nikitabobko-aerospace, ... }:
+  outputs = inputs@{ self, nix-darwin, nixpkgs, home-manager, nix-homebrew, nikitabobko-aerospace, workmux-tap, tuicr, ... }:
   let
     configuration = { pkgs, config, ... }: {
 
@@ -28,6 +34,7 @@
         [ pkgs.stow
           pkgs.mkalias
           pkgs.pipx
+          tuicr.packages."aarch64-darwin".default
         ];
 
       system.primaryUser = "pffranco";
@@ -71,19 +78,21 @@
             "herdr"
             "make"
             "hunk"
+            "atuin"
+            "pi-coding-agent"
+            "workmux"
           ];
           taps = [
             "nikitabobko/homebrew-tap"
+            "raine/workmux"
           ];
           casks = [
             "google-chrome"
             "aerospace"
             "ghostty"
             "visual-studio-code"
-            "intellij-idea"
             "obsidian"
-            "orbstack"
-            "claude-code"
+            # "orbstack"
           ];
 
           onActivation = {
@@ -123,6 +132,7 @@
 
                 taps = {
                     "nikitabobko/homebrew-tap" = nikitabobko-aerospace;
+                    "raine/workmux" = workmux-tap;
                 };
             };
 
