@@ -8,6 +8,9 @@
   home.enableNixpkgsReleaseCheck = false;
 
   home.packages = with pkgs; [
+    (writeShellScriptBin "rex" ''
+      exec "/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex" "$@"
+    '')
     ripgrep
     zoxide
     tree-sitter
@@ -143,6 +146,10 @@
     ../files/claude/skills/tuicr/SKILL.md;
   home.file.".claude/skills/tuicr/tuicr-wrapper-herdr.sh".source =
     ../files/claude/skills/tuicr/tuicr-wrapper-herdr.sh;
+  xdg.configFile."rex/init.lua" = {
+    source = ../files/rex/init.lua;
+    force = true;
+  };
   xdg.configFile."television/config.toml".source = ../files/television/config.toml;
   xdg.configFile."television/cable/formulas.toml".source = ../files/television/cable/formulas.toml;
   xdg.configFile."television/cable/casks.toml".source = ../files/television/cable/casks.toml;
