@@ -147,6 +147,10 @@
     ../files/claude/skills/tuicr/SKILL.md;
   home.file.".claude/skills/tuicr/tuicr-wrapper-herdr.sh".source =
     ../files/claude/skills/tuicr/tuicr-wrapper-herdr.sh;
+  home.file.".claude/skills/pr-review/SKILL.md".source =
+    ../files/claude/skills/pr-review/SKILL.md;
+  home.file.".local/bin/claude-task".source = ../files/rex/bin/claude-task;
+  home.file.".local/bin/claude-pr-review".source = ../files/rex/bin/claude-pr-review;
   xdg.configFile."rex/init.lua" = {
     source = ../files/rex/init.lua;
     force = true;

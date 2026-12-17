@@ -13,6 +13,7 @@
 
   home.packages = with pkgs; [
     fnm
+    gh
     fd
     jq
     television

@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Start or resume the Claude session bound to a Jira ticket.
+# One ticket = one worktree (.claude/worktrees/KEY) = one Claude session named KEY.
+# Usage (from the main repo): claude-task PLATFORM-1234
+set -uo pipefail
+
+key="${1:?usage: claude-task JIRA-KEY}"
+common_dir="$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null)" || {
+  echo "claude-task: $PWD no es un repo git" >&2; exec "${SHELL:-/bin/zsh}" -l; }
+repo="$(dirname "$common_dir")"
+worktree="$repo/.claude/worktrees/$key"
+
+if [[ -d "$worktree" ]]; then
+  cd "$worktree"
+  claude -n "$key" --resume "$key" || claude -n "$key" "/start-issue $key"
+else
+  cd "$repo"
+  claude -n "$key" -w "$key" "/start-issue $key"
+  [[ -d "$worktree" ]] && cd "$worktree"
+fi
+
+# Leave a shell in the ticket's directory when Claude exits.
+exec "${SHELL:-/bin/zsh}" -l

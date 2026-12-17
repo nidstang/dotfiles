@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Start or resume the Claude session reviewing a Bitbucket PR.
+# One PR = one worktree (.claude/worktrees/pr-ID) = one Claude session named PR-ID.
+# Usage (from the main repo): claude-pr-review ID [QUESTIONS]
+set -uo pipefail
+
+id="${1:?usage: claude-pr-review PR-ID [QUESTIONS]}"
+questions="${2:-}"
+name="PR-$id"
+common_dir="$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null)" || {
+  echo "claude-pr-review: $PWD no es un repo git" >&2; exec "${SHELL:-/bin/zsh}" -l; }
+repo="$(dirname "$common_dir")"
+worktree="$repo/.claude/worktrees/pr-$id"
+
+prompt="/pr-review $id"
+[[ -n "$questions" ]] && prompt+=$'\n\nDudas: '"$questions"
+
+if [[ -d "$worktree" ]]; then
+  cd "$worktree"
+  claude -n "$name" --resume "$name" || claude -n "$name" "$prompt"
+else
+  cd "$repo"
+  claude -n "$name" -w "pr-$id" "$prompt"
+  [[ -d "$worktree" ]] && cd "$worktree"
+fi
+
+# Leave a shell in the PR's worktree when Claude exits.
+exec "${SHELL:-/bin/zsh}" -l
